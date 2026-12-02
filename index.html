@@ -53,7 +53,7 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script></head>
 <body><div id="wrap">
 <header><div class="brand">JUSTIN <span>TOWER DEFENSE</span></div><button id="adminTop" onclick="toggleAdmin()">⚙ ADMIN</button><div class="stats"><div class="stat">♥ <b id="hp">20</b></div><div class="stat">◆ <b id="cash">300</b></div><div class="stat">WAVE <b id="wave">0</b></div></div></header>
-<main><div id="stage"><canvas id="game"></canvas><div id="hint">SKIBIDI WARFARE • Astro boss every 5 waves • Infected Titan Speakerman every 4 • Cameraman peeks every 10 seconds • right-drag / two fingers to orbit</div><div id="banner"><div class="box"><h1 id="bannerTitle">GAME OVER</h1><p id="bannerText"></p><button onclick="restart()" style="text-align:center">PLAY AGAIN</button></div></div></div>
+<main><div id="stage"><canvas id="game"></canvas><div id="hint">SKIBIDI WARFARE • Astro bosses every 5 waves • HEROBRINE joins every 10 waves • right-drag / two fingers to orbit</div><div id="banner"><div class="box"><h1 id="bannerTitle">GAME OVER</h1><p id="bannerText"></p><button onclick="restart()" style="text-align:center">PLAY AGAIN</button></div></div></div>
 <div id="sidebar">
 <div class="panel"><h3>Armory · Deploy units</h3>
 <button class="towerbtn" onclick="selectTower('scout')"><span>🪖 Scout</span><small>$100</small></button>
@@ -76,7 +76,7 @@
 <button class="towerbtn" onclick="selectTower('titan')"><span>📺 Titan TV Man</span><small>FREE</small></button><button class="towerbtn" onclick="selectTower('gman')"><span>🕶️ G-Man Titan</span><small>FREE</small></button><hr style="border-color:#87683b"><h3>Wave picker</h3><p style="font-size:11px;color:#e4c990;line-height:1.5">Choose the next wave while Auto Waves is OFF and the battlefield is clear.</p><input id="adminWaveNumber" type="number" min="1" max="1000" step="1" value="1" style="width:100%;padding:10px;border-radius:9px;border:1px solid #a98748;background:#201a12;color:#fff;font-weight:800"><div id="adminWavePreview" style="font-size:11px;color:#f0bd61;padding:5px 2px">Next wave: 1</div><button id="adminWaveSet" onclick="adminSetWave()">🎚️ Set next wave</button></div>
 <div class="panel"><h3>Field inspection</h3><div id="details">Select a unit to place it, or click a deployed tower to inspect and upgrade it.</div><button id="upgrade" onclick="upgradeSelected()" style="display:none">Upgrade unit</button><button id="sell" onclick="sellSelected()" style="display:none">Sell unit</button></div>
 <div class="panel" id="savePanel"><h3>💾 Save &amp; load games</h3><div class="save-note">Keep up to 3 command saves in this browser. Saves include your towers, upgrades, wave progress, enemies, and resources.</div><div id="saveSlots" class="save-slots" aria-live="polite"></div><div id="saveStatus" class="save-status">Your saves stay on this device and browser.</div></div>
-<div class="panel"><h3>🌐 Global multiplayer</h3><button id="mpToggle" onclick="toggleMPPanel()">▾ Multiplayer lobby</button><div id="mpPanel" style="display:none;border:1px solid #46616d;border-radius:12px;padding:10px;margin-top:6px"><div id="mpStatus" style="font-size:12px;color:#a9c0ca;margin-bottom:8px">Offline · Host or join a room</div><button onclick="hostRoom()">🌐 Create server</button><div id="mpHostCode" style="display:none;font-weight:900;color:#f0bd61;padding:8px;text-align:center"></div><hr style="border-color:#354c59"><input id="mpJoinCode" placeholder="Enter room code" style="width:100%;padding:10px;border-radius:9px;border:1px solid #47616e;background:#0d171e;color:white"><button onclick="joinRoom()">🔗 Join server</button><button onclick="requestLeaveRoom()">🚪 Leave multiplayer</button><div id="mpChat" style="margin-top:10px;border-top:1px solid #354c59;padding-top:10px"><div id="mpChatMessages" style="height:140px;overflow-y:auto;background:#0b141b;border:1px solid #354c59;border-radius:9px;padding:8px;font-size:12px;line-height:1.5;margin-bottom:7px"><span style="color:#8299a5">Chat appears when connected.</span></div><div style="display:flex;gap:5px;align-items:center;margin-bottom:5px"><small id="mpDisplayName" style="color:#f0bd61;flex:1">Name: Commander</small><button style="width:auto;padding:7px 10px;margin:0" onclick="changeMPName()">✏️ Name</button></div><div style="display:flex;gap:5px"><input id="mpChatInput" placeholder="Message..." style="min-width:0;flex:1;padding:9px;border-radius:8px;border:1px solid #47616e;background:#0d171e;color:white" onkeydown="if(event.key==='Enter')sendMPChat()"><button style="width:auto" onclick="sendMPChat()">Send</button></div></div></div></div><div class="panel"><h3>Mission briefing</h3><div style="font-size:12px;color:#a9c0ca;line-height:1.6">Skibidi warfare is escalating. Astro bosses arrive every 5th wave, special Skibidi enemies every 3rd wave, and the Infected Titan Speakerman can appear every 4th wave. Watchman of Doom joins the boss rotation.</div></div><div class="panel"><h3>Battle controls</h3><button id="startWave" onclick="startWave()">▶ Start wave</button><button id="autoWaveBtn" onclick="toggleAutoWave()">⏵ Auto waves: OFF</button><button onclick="togglePause()">⏸ Pause / resume</button><button onclick="toggleSpeed()">⏩ Speed: <span id="speed">1×</span></button><button onclick="restart()">↻ Restart</button></div>
+<div class="panel"><h3>🌐 Global multiplayer</h3><button id="mpToggle" onclick="toggleMPPanel()">▾ Multiplayer lobby</button><div id="mpPanel" style="display:none;border:1px solid #46616d;border-radius:12px;padding:10px;margin-top:6px"><div id="mpStatus" style="font-size:12px;color:#a9c0ca;margin-bottom:8px">Offline · Host or join a room</div><button onclick="hostRoom()">🌐 Create server</button><div id="mpHostCode" style="display:none;font-weight:900;color:#f0bd61;padding:8px;text-align:center"></div><hr style="border-color:#354c59"><input id="mpJoinCode" placeholder="Enter room code" style="width:100%;padding:10px;border-radius:9px;border:1px solid #47616e;background:#0d171e;color:white"><button onclick="joinRoom()">🔗 Join server</button><button onclick="requestLeaveRoom()">🚪 Leave multiplayer</button><div id="mpChat" style="margin-top:10px;border-top:1px solid #354c59;padding-top:10px"><div id="mpChatMessages" style="height:140px;overflow-y:auto;background:#0b141b;border:1px solid #354c59;border-radius:9px;padding:8px;font-size:12px;line-height:1.5;margin-bottom:7px"><span style="color:#8299a5">Chat appears when connected.</span></div><div style="display:flex;gap:5px;align-items:center;margin-bottom:5px"><small id="mpDisplayName" style="color:#f0bd61;flex:1">Name: Commander</small><button style="width:auto;padding:7px 10px;margin:0" onclick="changeMPName()">✏️ Name</button></div><div style="display:flex;gap:5px"><input id="mpChatInput" placeholder="Message..." style="min-width:0;flex:1;padding:9px;border-radius:8px;border:1px solid #47616e;background:#0d171e;color:white" onkeydown="if(event.key==='Enter')sendMPChat()"><button style="width:auto" onclick="sendMPChat()">Send</button></div></div></div></div><div class="panel"><h3>Mission briefing</h3><div style="font-size:12px;color:#a9c0ca;line-height:1.6">Skibidi warfare is escalating. Astro bosses arrive every 5th wave, and the massive, slow-moving Herobrine joins them every 10th wave. Special Skibidi enemies appear every 3rd wave, and the Infected Titan Speakerman can appear every 4th wave. Watchman of Doom joins the Astro boss rotation.</div></div><div class="panel"><h3>Battle controls</h3><button id="startWave" onclick="startWave()">▶ Start wave</button><button id="autoWaveBtn" onclick="toggleAutoWave()">⏵ Auto waves: OFF</button><button onclick="togglePause()">⏸ Pause / resume</button><button onclick="toggleSpeed()">⏩ Speed: <span id="speed">1×</span></button><button onclick="restart()">↻ Restart</button></div>
 <div class="panel"><h3>HQ radio · Event log</h3><div id="log">[HQ] Welcome, commander. Keep the road clear.</div></div></div></main></div>
 <script>
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
@@ -119,7 +119,7 @@ function allianceImpact(ally,target){
  for(const enemy of [...enemies])if(Math.hypot(enemy.x-target.x,enemy.y-target.y)<=48){if(enemy.kind==='boss')hit(enemy,enemy.max/10);else hit(enemy,enemy.hp+1)}
  log('[ALLIANCE] '+(ally.type==='speakerman'?'Speakerman':'Cameraman')+' detonated on contact!');
 }
-function startWave(){if(active||gameOver||paused)return;autoWaveCountdown=-1;wave=Number.isInteger(nextWaveOverride)&&nextWaveOverride>0?nextWaveOverride:wave+1;nextWaveOverride=null;spawnLeft=6+wave*2;spawnTimer=0;active=true;bossSpawned=false;skibidiSpawned=false;infectedSpawned=false;document.getElementById('startWave').textContent='Wave in progress';log('[HQ] Wave '+wave+' inbound'+(wave%5===0?' — BOSS WARNING!':'')+'.');updateUI()}
+function startWave(){if(active||gameOver||paused)return;autoWaveCountdown=-1;wave=Number.isInteger(nextWaveOverride)&&nextWaveOverride>0?nextWaveOverride:wave+1;nextWaveOverride=null;spawnLeft=6+wave*2;spawnTimer=0;active=true;bossSpawned=false;skibidiSpawned=false;infectedSpawned=false;document.getElementById('startWave').textContent='Wave in progress';log('[HQ] Wave '+wave+' inbound'+(wave%10===0?' — ASTRO BOSS + HEROBRINE WARNING!':wave%5===0?' — ASTRO BOSS WARNING!':'')+'.');updateUI()}
 function toggleAutoWave(){autoWave=!autoWave;autoWaveCountdown=-1;if(autoWave)nextWaveOverride=null;updateUI();log('[HQ] Auto waves '+(autoWave?'enabled — next wave starts 4 seconds after clearing.':'disabled.'))}
 function togglePause(){paused=!paused;log(paused?'[HQ] Simulation paused.':'[HQ] Simulation resumed.');}
 function toggleSpeed(){speed=speed===1?2:speed===2?3:1;document.getElementById('speed').textContent=speed+'×'}
@@ -150,13 +150,19 @@ function spawn(){
  const hpValue=base*hpMult*(boss?2.5:1);
  const e={t:0,hp:hpValue,max:hpValue,speed:(.000075+wave*.000004)*speedMult,radius:rad,color:colors[kind],kind,tougher:kind!=='normal',slowTimer:0,bossAttack:2,adminDamageBank:0,astroType:astro?astro.id:null,astroName:astro?astro.name:null};
  enemies.push(e);spawnLeft--;
+ if(boss&&wave%10===0){
+  const heroHp=hpValue*1.35;
+  const herobrine={t:-.005,hp:heroHp,max:heroHp,speed:(.000075+wave*.000004)*.22,radius:36,color:'#151b2a',kind:'boss',tougher:true,slowTimer:0,bossAttack:999999,adminDamageBank:0,astroType:'herobrine',astroName:'Herobrine',breachDamage:1};
+  enemies.push(herobrine);
+  log('[HQ] HEROBRINE HAS ARRIVED — an enormous, slow-moving presence is approaching.');
+ }
  if(boss)log('[HQ] ASTRO BOSS ALERT — '+astro.name+' entering the battlefield!');
  if(specialSkibidi)log('[HQ] SKIBIDI ALERT — a special Skibidi Toilet has entered the battle!');
  if(specialInfected)log('[HQ] INFECTION ALERT — Infected Titan Speakerman has entered the battlefield!');
  if(kind==='jetpack')e.jetPulse=Math.random()*6.28;
 }
 
-function hit(e,dmg){e.hp-=dmg;particles.push({x:e.x,y:e.y,vx:(Math.random()-.5)*50,vy:-Math.random()*60,life:.4,color:e.kind==='boss'?'#ff637c':e.kind==='infected'?'#c56bff':'#f0c27a'});if(particles.length>140)particles.splice(0,particles.length-140);if(e.hp<=0){cash+=e.kind==='boss'?350:e.kind==='skibidi'?85:e.kind==='infected'?140:10+Math.floor(wave*1.5);enemies=enemies.filter(x=>x!==e);if(e.kind==='boss')log('[HQ] '+(e.astroName||bossName())+' defeated! +350 credits.');else if(e.kind==='skibidi')log('[HQ] Special Skibidi Toilet defeated! +85 credits.');else if(e.kind==='infected')log('[HQ] Infected Titan Speakerman defeated! +140 credits.')}}
+function hit(e,dmg){e.hp-=dmg;particles.push({x:e.x,y:e.y,vx:(Math.random()-.5)*50,vy:-Math.random()*60,life:.4,color:e.kind==='boss'?'#ff637c':e.kind==='infected'?'#c56bff':'#f0c27a'});if(particles.length>140)particles.splice(0,particles.length-140);if(e.hp<=0){cash+=e.kind==='boss'?(e.astroType==='herobrine'?500:350):e.kind==='skibidi'?85:e.kind==='infected'?140:10+Math.floor(wave*1.5);enemies=enemies.filter(x=>x!==e);if(e.kind==='boss'&&e.astroType==='herobrine')log('[HQ] HEROBRINE DEFEATED! +500 credits.');else if(e.kind==='boss')log('[HQ] '+(e.astroName||bossName())+' defeated! +350 credits.');else if(e.kind==='skibidi')log('[HQ] Special Skibidi Toilet defeated! +85 credits.');else if(e.kind==='infected')log('[HQ] Infected Titan Speakerman defeated! +140 credits.')}}
 function fireEnergyBeam(t,target,color){
  beamEffects.push({x1:t.x,y1:t.y-28,x2:target.x,y2:target.y-2,color,life:.2,maxLife:.2,width:t.type==='titan'?7:5,height:t.type==='titan'?4.1:3.2});
  if(beamEffects.length>24)beamEffects.splice(0,beamEffects.length-24);
@@ -176,7 +182,7 @@ function tick(dt){
  if(active){spawnTimer-=dt;if(spawnLeft>0&&spawnTimer<=0){spawn();spawnTimer=.55/Math.sqrt(speed)}if(spawnLeft<=0&&enemies.length===0){active=false;cash+=40+wave*8;log('[HQ] Wave cleared. Bonus received.');document.getElementById('startWave').textContent='▶ Start wave';if(autoWave&&!gameOver)autoWaveCountdown=4;updateUI()}}
  if(autoWave&&!active&&!gameOver&&!paused&&autoWaveCountdown>=0){autoWaveCountdown-=dt;if(autoWaveCountdown<=0){autoWaveCountdown=-1;startWave()}}
  for(let e of enemies){if(e.kind==='boss')e.adminDamageBank=Math.min(e.max/6*1.25,(e.adminDamageBank||0)+e.max/6*dt)}
- for(let e of [...enemies]){if(e.slowTimer>0)e.slowTimer=Math.max(0,e.slowTimer-dt);e.t+=e.speed*dt*60*(e.slowTimer>0?.45:1);e.x=pointAlong(e.t)[0];e.y=pointAlong(e.t)[1];if(e.kind==='boss'){
+ for(let e of [...enemies]){if(e.slowTimer>0)e.slowTimer=Math.max(0,e.slowTimer-dt);e.t+=e.speed*dt*60*(e.slowTimer>0?.45:1);e.x=pointAlong(e.t)[0];e.y=pointAlong(e.t)[1];if(e.kind==='boss'&&e.astroType!=='herobrine'){
   e.bossAttack-=dt;
   if(e.bossAttack<=0){
    // Admin-exclusive defenders cannot be devoured by bosses.
@@ -186,7 +192,7 @@ function tick(dt){
    if(victim){towers=towers.filter(t=>t!==victim);let refund=Math.floor((victim.cost+(victim.upCostSpent||0))*0.5);cash+=refund;particles.push({x:victim.x,y:victim.y,vx:0,vy:-30,life:.8,color:'#ff705c'});log('[BOSS] '+(e.astroName||bossName())+' devoured '+defs[victim.type].name+'! Refund: $'+refund+'.');if(selected===victim){selected=null;updateDetails()}}
    e.bossAttack=5;
   }
- }if(e.t>=1){hp-=e.kind==='boss'?5:1;enemies=enemies.filter(x=>x!==e);log('[HQ] Enemy breached!');if(hp<=0){endGame();return}}}
+ }if(e.t>=1){hp-=e.breachDamage??(e.kind==='boss'?5:1);enemies=enemies.filter(x=>x!==e);log(e.astroType==='herobrine'?'[HQ] Herobrine slowly reached the base!': '[HQ] Enemy breached!');if(hp<=0){endGame();return}}}
  for(let t of towers){
   t.timer-=dt;if(t.timer>0)continue;
   const target=enemies.filter(e=>Math.hypot(e.x-t.x,e.y-t.y)<=t.range).sort((a,b)=>b.t-a.t)[0];
@@ -273,10 +279,26 @@ function draw(){
   }
   for(let e of enemies){
    ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(e.x,e.y+e.radius+3,e.radius*1.2,5,0,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle=e.color||'#b9c9bd';ctx.beginPath();ctx.arc(e.x,e.y,e.radius,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle='#252e2b';ctx.fillRect(e.x-e.radius,e.y-e.radius-7,e.radius*2,4);
-   ctx.fillStyle='#dd6c62';ctx.fillRect(e.x-e.radius,e.y-e.radius-7,e.radius*2*Math.max(0,e.hp/e.max),4);
-   if(e.kind==='boss'||e.kind==='skibidi'||e.kind==='infected'){ctx.strokeStyle=e.kind==='boss'?'#ff6878':e.kind==='infected'?'#ca79ff':'#f2e7bf';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,e.radius+5,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(e.kind==='boss'?(e.astroName||'ASTRO BOSS').toUpperCase():e.kind==='infected'?'INFECTED TITAN SPEAKERMAN':'SKIBIDI',e.x,e.y-e.radius-14);if(e.kind==='infected'){ctx.fillStyle='#e5a7ff';ctx.fillRect(e.x-e.radius-8,e.y-7,8,14);ctx.fillRect(e.x+e.radius,e.y-7,8,14)}}
+   if(e.astroType==='herobrine'){
+    const z=e.radius/24;ctx.save();ctx.translate(e.x,e.y);
+    ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,e.radius*.95,e.radius*1.25,7,0,0,Math.PI*2);ctx.fill();
+    // Oversized block-built Herobrine: dark hair, Steve-like clothes and unmistakable white eyes.
+    ctx.fillStyle='#101622';ctx.fillRect(-15*z,-29*z,30*z,26*z);
+    ctx.fillStyle='#17416c';ctx.fillRect(-17*z,-29*z,34*z,31*z);
+    ctx.fillStyle='#102d50';ctx.fillRect(-17*z,-29*z,8*z,31*z);ctx.fillRect(9*z,-29*z,8*z,31*z);
+    ctx.fillStyle='#242d43';ctx.fillRect(-15*z,1*z,13*z,26*z);ctx.fillRect(2*z,1*z,13*z,26*z);
+    ctx.fillStyle='#111925';ctx.fillRect(-16*z,23*z,15*z,6*z);ctx.fillRect(1*z,23*z,15*z,6*z);
+    ctx.fillStyle='#1c3557';ctx.fillRect(-24*z,-28*z,8*z,27*z);ctx.fillRect(16*z,-28*z,8*z,27*z);
+    ctx.fillStyle='#8c705f';ctx.fillRect(-17*z,-56*z,34*z,27*z);
+    ctx.fillStyle='#241d1c';ctx.fillRect(-18*z,-58*z,36*z,7*z);ctx.fillRect(-18*z,-55*z,6*z,12*z);ctx.fillRect(12*z,-55*z,6*z,12*z);
+    ctx.fillStyle='#f4ffff';ctx.shadowColor='#e4fbff';ctx.shadowBlur=9*z;ctx.fillRect(-11*z,-45*z,7*z,3.2*z);ctx.fillRect(4*z,-45*z,7*z,3.2*z);ctx.shadowBlur=0;
+    ctx.fillStyle='#6b5148';ctx.fillRect(-3*z,-39*z,6*z,5*z);
+    ctx.restore();
+   }else{ctx.fillStyle=e.color||'#b9c9bd';ctx.beginPath();ctx.arc(e.x,e.y,e.radius,0,Math.PI*2);ctx.fill()}
+   const barY=e.astroType==='herobrine'?e.y-e.radius*2.45:e.y-e.radius-7;
+   ctx.fillStyle='#252e2b';ctx.fillRect(e.x-e.radius,barY,e.radius*2,4);
+   ctx.fillStyle='#dd6c62';ctx.fillRect(e.x-e.radius,barY,e.radius*2*Math.max(0,e.hp/e.max),4);
+   if(e.kind==='boss'||e.kind==='skibidi'||e.kind==='infected'){ctx.strokeStyle=e.astroType==='herobrine'?'#d8eaff':e.kind==='boss'?'#ff6878':e.kind==='infected'?'#ca79ff':'#f2e7bf';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,e.radius+5,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';const enemyLabel=e.astroType==='herobrine'?'HEROBRINE':e.kind==='boss'?(e.astroName||'ASTRO BOSS').toUpperCase():e.kind==='infected'?'INFECTED TITAN SPEAKERMAN':'SKIBIDI';ctx.fillText(enemyLabel,e.x,e.astroType==='herobrine'?e.y-e.radius*2.65-8:e.y-e.radius-14);if(e.kind==='infected'){ctx.fillStyle='#e5a7ff';ctx.fillRect(e.x-e.radius-8,e.y-7,8,14);ctx.fillRect(e.x+e.radius,e.y-7,8,14)}}
   }
   for(const ally of allies){ctx.save();ctx.translate(ally.x,ally.y+Math.sin((tsNow||0)*.012+ally.phase)*2);const cam=ally.type==='cameraman',main=cam?'#182d39':'#59352e',accent=cam?'#6be7ff':'#ff9c58';ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,15,14,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=main;ctx.fillRect(-7,-4,14,18);ctx.fillStyle='#d3dce0';ctx.fillRect(-6,-19,12,12);if(cam){ctx.fillStyle='#14212a';ctx.fillRect(-8,-21,16,10);ctx.fillStyle=accent;ctx.beginPath();ctx.arc(0,-16,3,0,Math.PI*2);ctx.fill()}else{ctx.fillStyle='#252a31';ctx.fillRect(-12,-22,24,15);ctx.fillStyle=accent;ctx.fillRect(-10,-20,7,10);ctx.fillRect(3,-20,7,10)}ctx.strokeStyle=main;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-6,-1);ctx.lineTo(-11,9+Math.sin((tsNow||0)*.02+ally.phase)*4);ctx.moveTo(6,-1);ctx.lineTo(11,9-Math.sin((tsNow||0)*.02+ally.phase)*4);ctx.stroke();ctx.fillStyle=accent;ctx.fillRect(-3,1,6,3);ctx.restore()}
 for(let b of bullets){ctx.fillStyle='#ffdc8d';ctx.beginPath();ctx.arc(b.x,b.y,4,0,Math.PI*2);ctx.fill()}
@@ -416,6 +438,46 @@ function makeAlliance3D(ally){
 function makeEnemy3D(e,key){
  const group=new THREE.Group(),big=e.kind==='boss'?2.05:e.kind==='skibidi'?1.25:e.kind==='brute'?1.22:e.kind==='armored'?1.1:e.kind==='swarm'?.65:e.kind==='parasite'?.78:1;
  const phase=(e.t||0)*20,arms=[],legs=[];
+ if(e.kind==='boss'&&e.astroType==='herobrine'){
+  const skin=mat('#9b7968',.9,.02),hair=mat('#211b1c',.94,.02),hairLight=mat('#302526',.9,.02),shirt=mat('#174575',.76,.04),shirtDark=mat('#102f55',.8,.06),pants=mat('#263149',.82,.02),boots=mat('#111927',.8,.1),belt=mat('#574538',.72,.08),eye=mat('#ffffff',.12,.02,{emissive:'#e8fbff',emissiveIntensity:4.6}),shadow=mat('#101721',.95,.01);
+  // Broad square torso and a dark, slightly ragged block cape.
+  addBox(group,2.08,2.58,.98,shirt,0,3.63,0);
+  addBox(group,2.16,2.72,.16,shadow,0,3.6,-.57);
+  addBox(group,.2,2.15,.08,shirtDark,-.78,3.65,.51);addBox(group,.2,2.15,.08,shirtDark,.78,3.65,.51);
+  addBox(group,2.12,.18,1.02,belt,0,2.35,.015);addBox(group,.32,.24,.08,hairLight,0,2.35,.55);
+  // Neck and oversized cubic head, with layered hair blocks.
+  addBox(group,.68,.5,.68,skin,0,5.0,.02);
+  const head=new THREE.Group();addBox(head,2.08,2.02,1.9,skin,0,0,0);
+  addBox(head,2.16,.34,1.98,hair,0,1.08,-.035);
+  addBox(head,.28,.78,1.98,hair,-.94,.62,-.02);addBox(head,.28,.78,1.98,hair,.94,.62,-.02);
+  addBox(head,.42,.3,.16,hairLight,-.68,1.16,.72);addBox(head,.42,.3,.16,hairLight,.68,1.16,.72);
+  addBox(head,.7,.13,.1,hair,-.5,.35,.96);addBox(head,.7,.13,.1,hair,.5,.35,.96);
+  addBox(head,.31,.34,.16,skin,0,-.22,.98);
+  addBox(head,.48,.1,.06,shadow,0,-.66,.98);
+  addBox(head,.38,.22,.09,eye,-.51,.02,.99);addBox(head,.38,.22,.09,eye,.51,.02,.99);
+  // Eye sockets create contrast around the glowing white eyes.
+  addBox(head,.5,.36,.07,hair,-.51,.02,.94);addBox(head,.5,.36,.07,hair,.51,.02,.94);
+  // Re-add the bright eye slits on top of their dark sockets.
+  const leftEye=addBox(head,.36,.18,.08,eye,-.51,.02,1.015),rightEye=addBox(head,.36,.18,.08,eye,.51,.02,1.015);
+  head.position.set(0,6.18,.015);group.add(head);
+  const armPivots=[],legPivots=[];
+  for(const side of [-1,1]){
+   const arm=new THREE.Group();arm.position.set(side*1.28,4.55,0);
+   addBox(arm,.82,.78,1.08,shirtDark,0,-.28,0);addBox(arm,.72,1.48,.92,shirt,0,-1.34,.015);addBox(arm,.76,.72,.94,skin,0,-2.38,.03);
+   addBox(arm,.24,.52,.95,shirtDark,side*-.16,-.28,.015);
+   group.add(arm);arms.push(arm);armPivots.push(arm);
+   const leg=new THREE.Group();leg.position.set(side*.56,2.32,0);
+   addBox(leg,.86,1.86,.96,pants,0,-.82,0);addBox(leg,.9,.42,1.08,boots,0,-1.9,.12);
+   addBox(leg,.13,.45,.98,shirtDark,side*.28,-.78,.02);
+   group.add(leg);legs.push(leg);legPivots.push(leg);
+  }
+  // Small square details make the outfit read clearly at a distance.
+  addBox(group,.48,.32,.12,shirtDark,-.64,4.42,.55);addBox(group,.48,.32,.12,shirtDark,.64,4.42,.55);
+  const healthBase=addBox(group,3.25,.14,.1,mat('#252b35'),0,8.02,.12),health=addBox(group,3.05,.09,.11,mat('#e9f6ff'),0,8.05,.19);
+  group.scale.setScalar(1.16);
+  group.userData={head,arms,legs,health,phase,big:2.85,herobrine:true,eyeGlow:eye};
+  threeScene.add(group);return group;
+ }
  if(e.kind==='infected'){
   const armor=mat('#35283e',.38,.48),dark=mat('#171a25',.3,.42),skin=mat('#b77b83',.68,.1),infect=mat('#a53cce',.22,.2,{emissive:'#8520c5',emissiveIntensity:1.35}),glow=mat('#ff4e73',.12,.1,{emissive:'#ff1c62',emissiveIntensity:2}),steel=mat('#69717f',.42,.55);
   addBox(group,1.68,2.12,.92,armor,0,1.78,0);addBox(group,1.85,.22,1.0,steel,0,2.84,0);addBox(group,.9,.9,.16,dark,0,2.0,.54);addCylinder(group,.25,.25,.15,infect,0,2.02,.66,18).rotation.x=Math.PI/2;
@@ -587,7 +649,7 @@ function renderThreeWorld(ts){
  if(threeCameraman){const elapsed=time-threeCameramanStart,cameo=elapsed%10;if(elapsed>=10&&cameo<5){const progress=cameo<.8?cameo/.8:cameo>4.2?(5-cameo)/.8:1,ease=progress*progress*(3-2*progress),u=threeCameraman.userData;threeCameraman.visible=true;threeCameraman.position.set(u.hideX+(u.showX-u.hideX)*ease,0,u.z);u.legs.forEach((l,j)=>l.rotation.x=Math.sin(cameo*7+j*Math.PI)*.32);u.arms.forEach((a,j)=>a.rotation.z=Math.sin(cameo*5+j)*.25);u.head.rotation.y=Math.sin(time*5)*.08}else threeCameraman.visible=false}
  const seenT=new Set();for(const t of towers){const key=t.type+'_'+Math.round(t.x)+'_'+Math.round(t.y);seenT.add(key);let g=threeTowerMeshes.get(key);if(!g){g=makeTower3D(t,key);threeTowerMeshes.set(key,g)}const p=pxToWorld(t.x,t.y);g.position.set(p.x,0,p.z);const target=enemies.filter(e=>Math.hypot(e.x-t.x,e.y-t.y)<t.range).sort((a,b)=>b.t-a.t)[0];if(target){const q=pxToWorld(target.x,target.y),dx=q.x-p.x,dz=q.z-p.z;if(t.type==='guest1337')g.rotation.y=Math.atan2(dx,dz);else g.userData.turret.rotation.y=(t.type==='titan'||t.type==='gman')?Math.atan2(dx,dz):Math.atan2(-dz,dx)}if(t.type==='guest1337'){const anim=t.punchAnim>0?Math.sin((1-t.punchAnim/.32)*Math.PI):0;g.userData.arms.forEach((a,j)=>{a.rotation.x=(j===(t.punchSide||0)?anim*1.45:0)+Math.sin(time*5+j)*.025});g.userData.legs.forEach((l,j)=>l.rotation.x=Math.sin(time*4+j*Math.PI)*.035);g.userData.head.position.y=2.72+Math.sin(time*2+g.userData.phase)*.025}else if(t.type==='titan'||t.type==='gman'){g.userData.head.position.y=3.24+Math.sin(time*2+g.userData.phase)*.045;if(g.userData.core)g.userData.core.rotation.z=time*.8;g.userData.arms.forEach((a,j)=>a.rotation.z=Math.sin(time*1.8+g.userData.phase+j)*.055);g.userData.legs.forEach((l,j)=>l.rotation.x=Math.sin(time*1.6+g.userData.phase+j*Math.PI)*.025);if(t.type==='gman')g.userData.head.rotation.y=Math.sin(time*1.4+g.userData.phase)*.04}else{g.userData.head.position.y=(t.type==='sniper'?2.32:t.type==='mortar'?1.97:2.10)+Math.sin(time*2+g.userData.phase)*.035}g.userData.turret.rotation.x=Math.sin(time*1.7+g.userData.phase)*.015}
  for(const [key,g] of threeTowerMeshes){if(!seenT.has(key)){threeScene.remove(g);disposeThreeObject(g);threeTowerMeshes.delete(key)}}
- const seenE=new Set();enemies.forEach((e,i)=>{const key=e._threeKey||(e._threeKey='e'+Math.random().toString(36).slice(2));seenE.add(key);let g=threeEnemyMeshes.get(key);if(!g){g=makeEnemy3D(e,key);threeEnemyMeshes.set(key,g)}const p=pxToWorld(e.x,e.y),ahead=pxToWorld(...pointAlong(Math.min(.999,e.t+.004)));g.position.set(p.x,0,p.z);g.rotation.y=Math.atan2(ahead.x-p.x,ahead.z-p.z);const u=g.userData;g.position.y=Math.abs(Math.sin(time*(e.kind==='boss'?3.8:6)+u.phase))*(e.kind==='boss'?.11:.055);u.head.rotation.y=Math.sin(time*2.4+u.phase)*.12;u.arms.forEach((a,j)=>a.rotation.z=Math.sin(time*(e.kind==='boss'?3.5:7)+u.phase+j)*.16*(j%2===0?-1:1));u.legs.forEach((l,j)=>l.rotation.x=Math.sin(time*9+u.phase+j*Math.PI)*.2);if(u.mouth)u.mouth.scale.y=.8+Math.abs(Math.sin(time*8+u.phase))*.7;if(u.trim&&u.astro)u.trim.emissiveIntensity=1.0+Math.sin(time*5+u.phase)*.55;u.health.scale.x=Math.max(.02,e.hp/e.max);u.health.position.x=-.64*u.big*(1-u.health.scale.x)});
+ const seenE=new Set();enemies.forEach((e,i)=>{const key=e._threeKey||(e._threeKey='e'+Math.random().toString(36).slice(2));seenE.add(key);let g=threeEnemyMeshes.get(key);if(!g){g=makeEnemy3D(e,key);threeEnemyMeshes.set(key,g)}const p=pxToWorld(e.x,e.y),ahead=pxToWorld(...pointAlong(Math.min(.999,e.t+.004)));g.position.set(p.x,0,p.z);g.rotation.y=Math.atan2(ahead.x-p.x,ahead.z-p.z);const u=g.userData;g.position.y=u.herobrine?Math.abs(Math.sin(time*1.8+u.phase))*.025:Math.abs(Math.sin(time*(e.kind==='boss'?3.8:6)+u.phase))*(e.kind==='boss'?.11:.055);u.head.rotation.y=Math.sin(time*(u.herobrine?.75:2.4)+u.phase)*(u.herobrine?.035:.12);const walk=u.herobrine?1.9:e.kind==='boss'?3.5:9;u.arms.forEach((a,j)=>a.rotation.z=Math.sin(time*walk+u.phase+j)*(u.herobrine?.105:.16)*(j%2===0?-1:1));u.legs.forEach((l,j)=>l.rotation.x=Math.sin(time*(u.herobrine?2.1:9)+u.phase+j*Math.PI)*(u.herobrine?.12:.2));if(u.mouth)u.mouth.scale.y=.8+Math.abs(Math.sin(time*8+u.phase))*.7;if(u.trim&&u.astro)u.trim.emissiveIntensity=1.0+Math.sin(time*5+u.phase)*.55;if(u.eyeGlow)u.eyeGlow.emissiveIntensity=4.35+Math.sin(time*1.6+u.phase)*.22;u.health.scale.x=Math.max(.02,e.hp/e.max);u.health.position.x=-.64*u.big*(1-u.health.scale.x)});
  for(const [key,g] of threeEnemyMeshes){if(!seenE.has(key)){threeScene.remove(g);disposeThreeObject(g);threeEnemyMeshes.delete(key)}}
  const seenA=new Set();for(const ally of allies){const key=String(ally.id);seenA.add(key);let g=threeAllyMeshes.get(key);if(!g){g=makeAlliance3D(ally);threeAllyMeshes.set(key,g)}const p=pxToWorld(ally.x,ally.y),ahead=pxToWorld(...pointAlong(Math.max(.001,ally.t-.004)));g.position.set(p.x,.02+Math.abs(Math.sin(time*10+ally.phase))*.06,p.z);g.rotation.y=Math.atan2(ahead.x-p.x,ahead.z-p.z);const u=g.userData;u.legs.forEach((l,j)=>l.rotation.x=Math.sin(time*12+ally.phase+j*Math.PI)*.42);u.arms.forEach((a,j)=>a.rotation.x=Math.sin(time*12+ally.phase+j*Math.PI)*.24);u.head.rotation.y=Math.sin(time*3+ally.phase)*.08}
  for(const [key,g] of threeAllyMeshes){if(!seenA.has(key)){threeScene.remove(g);disposeThreeObject(g);threeAllyMeshes.delete(key)}}
@@ -784,6 +846,127 @@ try{let saved=getMPName();if(saved){let nm=document.getElementById('mpDisplayNam
 </style>
 <script>
 (function(){function prioritizeControls(){var b=document.getElementById('startWave');if(!b)return;var panel=b.closest('.panel');var side=document.getElementById('sidebar');if(panel&&side&&panel!==side.firstElementChild)side.insertBefore(panel,side.firstElementChild)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prioritizeControls);else prioritizeControls();})();
+</script>
+
+
+<style id="commander-navigation-v2">
+/* Commander navigation: focused sections on phones, full dashboard on desktop */
+#jtdNav{display:none}
+@media(max-width:900px){
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}
+ #wrap{height:100dvh!important;min-height:100dvh!important}
+ main{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:90px}
+ #stage{position:relative;scroll-margin-top:8px}
+ #jtdNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:fixed;z-index:9999;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));padding:7px;background:rgba(9,19,27,.97);border:1px solid #46616d;border-radius:17px;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px)}
+ #jtdNav button{margin:0!important;min-width:0;min-height:48px;padding:5px 2px!important;border-radius:11px!important;background:#172b37;color:#b8cbd4;border:1px solid #36505e;font-size:10px!important;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ #jtdNav button .navIcon{font-size:17px;line-height:1}
+ #jtdNav button.active{background:linear-gradient(145deg,#80612f,#b88a43);color:#fff;border-color:#e0bd77;box-shadow:0 0 0 1px #e0bd7733}
+ #sidebar{gap:8px!important}
+ #sidebar>.panel{display:none!important;scroll-margin-top:8px}
+ #sidebar>.panel.jtd-visible{display:block!important;animation:jtdPanelIn .16s ease-out}
+ #sidebar>.panel h3{font-size:14px}
+ #sidebar .towerbtn{display:flex;align-items:center;justify-content:space-between;min-height:43px!important}
+ #sidebar button{touch-action:manipulation}
+ #sidebar input{font-size:16px!important;min-height:42px}
+ #hint{pointer-events:none}
+}
+@keyframes jtdPanelIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:380px){#jtdNav{left:4px;right:4px;gap:3px;padding:5px}#jtdNav button{font-size:9px!important;min-height:46px}}
+</style>
+<script id="commander-navigation-v2-js">
+(function(){
+ const side=document.getElementById('sidebar'); if(!side)return;
+ const panels=[...side.querySelectorAll(':scope > .panel')];
+ const classify=p=>{const id=p.id||'',h=(p.querySelector('h3')?.textContent||'').toLowerCase();
+  if(id==='adminPanel'||h.includes('admin command'))return 'admin';
+  if(id==='alliancePanel'||h.includes('alliance'))return 'allies';
+  if(id==='savePanel'||h.includes('save'))return 'saves';
+  if(h.includes('multiplayer'))return 'online';
+  if(h.includes('armory')||h.includes('field inspection'))return 'towers';
+  if(h.includes('battle controls'))return 'battle';
+  return 'info';
+ };
+ const groups={battle:['battle'],towers:['towers'],allies:['allies'],online:['online'],more:['admin','saves','info']};
+ const labels=[['battle','⚔️','Battle'],['towers','🛡️','Towers'],['allies','🤝','Allies'],['online','🌐','Online'],['more','☰','More']];
+ let active='battle';
+ const nav=document.createElement('nav');nav.id='jtdNav';nav.setAttribute('aria-label','Game sections');
+ labels.forEach(([key,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.tab=key;b.innerHTML='<span class="navIcon">'+icon+'</span><span>'+label+'</span>';b.addEventListener('click',()=>show(key));nav.appendChild(b)});
+ document.body.appendChild(nav);
+ function show(key){active=key;panels.forEach(p=>{const c=classify(p);p.classList.toggle('jtd-visible',groups[key].includes(c));});[...nav.children].forEach(b=>{const on=b.dataset.tab===key;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});
+  const first=panels.find(p=>groups[key].includes(classify(p)));if(first&&window.matchMedia('(max-width:900px)').matches){const main=document.querySelector('main');if(main){const top=first.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop;main.scrollTo({top:Math.max(0,top-6),behavior:'smooth'});}}
+ }
+ // On narrow screens, show only the selected section; desktop retains the full dashboard.
+ const mq=window.matchMedia('(max-width:900px)');function applyMode(){if(mq.matches){show(active)}else{panels.forEach(p=>p.classList.remove('jtd-visible'));}}
+ if(mq.addEventListener)mq.addEventListener('change',applyMode);else mq.addListener(applyMode);
+ // Keep the most-used battle controls one tap away in the Battle tab.
+ applyMode();
+ // Make the canvas return to the top of the game when tapped on the header brand.
+ const brand=document.querySelector('.brand');if(brand){brand.style.cursor='pointer';brand.title='Back to battlefield';brand.addEventListener('click',()=>{const main=document.querySelector('main');if(main)main.scrollTo({top:0,behavior:'smooth'});show('battle')});}
+})();
+</script>
+
+
+<style id="jtd-easy-navigation-v3">
+@media(max-width:900px){
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ #jtdNav{grid-template-columns:repeat(5,minmax(0,1fr));left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));gap:4px;padding:6px;border-radius:16px}
+ #jtdNav button{min-height:54px;font-size:10px!important;font-weight:800;letter-spacing:.1px}
+ #jtdNav button .navIcon{font-size:19px}
+ #jtdNav button.active{transform:translateY(-2px)}
+ #jtdMoreTabs{display:flex;gap:6px;overflow-x:auto;padding:3px 1px 9px;margin:0 0 3px;scrollbar-width:none}
+ #jtdMoreTabs::-webkit-scrollbar{display:none}
+ #jtdMoreTabs button{white-space:nowrap;flex:0 0 auto;border:1px solid #45606c;background:#142630;color:#c8d8df;border-radius:999px;padding:9px 13px!important;min-height:38px;font-size:11px!important;font-weight:800}
+ #jtdMoreTabs button.active{background:#b88942;color:#101820;border-color:#f0c879}
+ #jtdQuickWave{display:flex;position:fixed;z-index:9998;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));border:1px solid #f3cf83;border-radius:999px;background:linear-gradient(135deg,#e6b95f,#a96e2c);color:#17212a;font-weight:950;font-size:13px;padding:12px 17px;box-shadow:0 5px 20px #0008;align-items:center;gap:7px}
+ #jtdJumpGame{display:inline-flex;position:fixed;z-index:9997;right:12px;top:calc(10px + env(safe-area-inset-top));border:1px solid #526b77;border-radius:999px;background:#10212bdc;color:#e9f3f7;padding:8px 11px;font-size:11px;font-weight:800}
+ #sidebar>.panel{scroll-margin-top:8px}
+ #sidebar>.panel.jtd-visible{display:block!important}
+ main{scroll-behavior:smooth}
+}
+@media(min-width:901px){#jtdNav,#jtdQuickWave,#jtdJumpGame,#jtdMoreTabs{display:none!important}}
+@media(max-width:380px){#jtdNav button{font-size:9px!important}.navIcon{font-size:17px!important}#jtdQuickWave{right:8px;padding:10px 13px}}
+</style>
+<script id="jtd-easy-navigation-v3-js">
+(function(){
+ const side=document.getElementById('sidebar'); if(!side)return;
+ const panels=[...side.querySelectorAll(':scope > .panel')];
+ const navOld=document.getElementById('jtdNav'); if(navOld)navOld.remove();
+ const moreOld=document.getElementById('jtdMoreTabs');if(moreOld)moreOld.remove();
+ const classify=p=>{const id=p.id||'',h=(p.querySelector('h3')?.textContent||'').toLowerCase();
+  if(id==='adminPanel'||h.includes('admin command'))return 'admin';
+  if(id==='alliancePanel'||h.includes('alliance'))return 'allies';
+  if(id==='savePanel'||h.includes('save'))return 'saves';
+  if(h.includes('multiplayer'))return 'online';
+  if(h.includes('armory')||h.includes('field inspection'))return 'towers';
+  if(h.includes('battle controls'))return 'battle';
+  if(h.includes('mission briefing'))return 'info';
+  if(h.includes('hq radio'))return 'radio';
+  return 'info';
+ };
+ const groups={battle:['battle','radio'],towers:['towers'],allies:['allies'],online:['online'],more:['admin','saves','info']};
+ const labels=[['battle','⚔️','Battle'],['towers','🛡️','Towers'],['allies','🤝','Allies'],['online','🌐','Online'],['more','☰','More']];
+ const nav=document.createElement('nav');nav.id='jtdNav';nav.setAttribute('aria-label','Main game navigation');
+ labels.forEach(([key,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.tab=key;b.innerHTML='<span class="navIcon">'+icon+'</span><span>'+label+'</span>';b.addEventListener('click',()=>show(key));nav.appendChild(b)});
+ document.body.appendChild(nav);
+ const sub=document.createElement('div');sub.id='jtdMoreTabs';sub.innerHTML='<button data-sub="admin">⚙ Admin</button><button data-sub="saves">💾 Saves</button><button data-sub="info">📖 Guide</button>';
+ let active='battle',moreActive='admin';
+ function show(key,scroll=true){active=key;
+  const allowed=key==='more'?[moreActive]:groups[key];
+  panels.forEach(p=>{const on=allowed.includes(classify(p));p.classList.toggle('jtd-visible',on);p.hidden=!on});
+  sub.style.display=key==='more'?'flex':'none';
+  [...nav.children].forEach(b=>{const on=b.dataset.tab===key;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});
+  [...sub.children].forEach(b=>b.classList.toggle('active',b.dataset.sub===moreActive));
+  if(scroll&&window.matchMedia('(max-width:900px)').matches){const first=panels.find(p=>allowed.includes(classify(p)));const main=document.querySelector('main');if(first&&main){const top=first.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop;main.scrollTo({top:Math.max(0,top-8),behavior:'smooth'});}}
+ }
+ sub.addEventListener('click',e=>{const b=e.target.closest('button[data-sub]');if(!b)return;moreActive=b.dataset.sub;show('more')});
+ side.parentNode.insertBefore(sub,side);
+ const quick=document.createElement('button');quick.id='jtdQuickWave';quick.type='button';quick.innerHTML='▶ <span>START WAVE</span>';quick.addEventListener('click',()=>{show('battle',false);if(typeof window.startWave==='function')window.startWave();});document.body.appendChild(quick);
+ const jump=document.createElement('button');jump.id='jtdJumpGame';jump.type='button';jump.textContent='↟ Battlefield';jump.addEventListener('click',()=>{const main=document.querySelector('main');if(main)main.scrollTo({top:0,behavior:'smooth'});});document.body.appendChild(jump);
+ function applyMode(){if(window.matchMedia('(max-width:900px)').matches){show(active,false)}else{panels.forEach(p=>{p.hidden=false;p.classList.remove('jtd-visible')});sub.style.display='none'}}
+ const mq=window.matchMedia('(max-width:900px)');if(mq.addEventListener)mq.addEventListener('change',applyMode);else mq.addListener(applyMode);
+ const brand=document.querySelector('.brand');if(brand){brand.style.cursor='pointer';brand.title='Return to battlefield';brand.onclick=()=>{const main=document.querySelector('main');if(main)main.scrollTo({top:0,behavior:'smooth'});show('battle',false)}};
+ applyMode();
+})();
 </script>
 
 </body></html>
